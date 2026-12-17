@@ -2,7 +2,7 @@ $fonts: (
   ("Red Rose", "red-rose", 400),
   ("Red Rose", "red-rose", 700),
   ("Almarai", "almarai", 400),
-  ("Almarai", "almarai", 700),
+  ("Almarai", "almarai", 700)
 );
 
 @each $family, $file, $weight in $fonts {

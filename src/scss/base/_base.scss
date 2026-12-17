@@ -1,4 +1,8 @@
+@use "../abstract/" as *;
+
 body {
-  margin: 0;
-  font-family: "Almarai", sans-serif;
+  min-height: 100vh;
+  font-family: $font-text;
+  background-color: $color-dark;
+  color: $color-white;
 }
