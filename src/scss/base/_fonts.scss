@@ -1,0 +1,16 @@
+$fonts: (
+  ("Red Rose", "red-rose", 400),
+  ("Red Rose", "red-rose", 700),
+  ("Almarai", "almarai", 400),
+  ("Almarai", "almarai", 700),
+);
+
+@each $family, $file, $weight in $fonts {
+  @font-face {
+    font-family: $family;
+    src: url("/assets/fonts/#{$file}-#{$weight}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
+}
