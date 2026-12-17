@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Von Live Sass Compiler erzeugt, Vite kompiliert SCSS selbst
+src/scss/*.css
+src/scss/*.css.map
+
+# Lokale Notizen
+docs/
