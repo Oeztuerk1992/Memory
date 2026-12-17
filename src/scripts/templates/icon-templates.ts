@@ -9,3 +9,15 @@ export function getControllerIcon(className: string): string {
     </svg>
   `;
 }
+
+/**
+ * Returns the arrow icon as inline SVG.
+ * @param className - CSS class for size and color.
+ */
+export function getArrowIcon(className: string): string {
+  return `
+    <svg class="${className}" viewBox="0 0 36 16" aria-hidden="true">
+      <path fill="none" stroke="currentColor" d="M0 8h34M27 1l7 7-7 7" />
+    </svg>
+  `;
+}
