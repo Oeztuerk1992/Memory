@@ -22,9 +22,9 @@ function getRadioTemplate(groupName: string, option: SettingOption): string {
 function getSettingGroupTemplate(group: SettingGroup): string {
   const radios = group.options.map((option) => getRadioTemplate(group.name, option)).join("");
   return `
-    <fieldset class="setting">
-      <legend class="setting__title">${group.title}</legend>
-      <div class="setting__options">${radios}</div>
+    <fieldset class="setting-group">
+      <legend class="setting-group__title">${group.title}</legend>
+      <div class="setting-group__options">${radios}</div>
     </fieldset>
   `;
 }

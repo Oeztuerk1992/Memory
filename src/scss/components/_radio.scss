@@ -1,0 +1,45 @@
+@use "../abstract" as *;
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+
+  &__input {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+    border: 2px solid $color-dark;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: $color-dark;
+      transform: scale(0);
+      transition: transform $transition-default;
+    }
+
+    &:checked::before {
+      transform: scale(1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-dark;
+      outline-offset: 2px;
+    }
+  }
+
+  &__input:checked + &__label {
+    font-weight: 700;
+  }
+}

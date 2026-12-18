@@ -1,0 +1,22 @@
+@use "../abstract" as *;
+
+.setting-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 44px;
+  }
+}

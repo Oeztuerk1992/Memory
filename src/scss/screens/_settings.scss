@@ -22,4 +22,11 @@ $settings-width: 1103px;
     font-weight: 700;
     line-height: 1;
   }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 54px;
+    margin-top: 71px;
+  }
 }
