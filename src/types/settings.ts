@@ -6,5 +6,6 @@ export interface SettingOption {
 export interface SettingGroup {
   name: string;
   title: string;
+  icon: string;
   options: SettingOption[];
 }

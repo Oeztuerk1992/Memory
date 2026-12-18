@@ -11,6 +11,7 @@ function getRadioTemplate(groupName: string, option: SettingOption): string {
     <label class="radio">
       <input class="radio__input" type="radio" name="${groupName}" value="${option.value}" />
       <span class="radio__label">${option.label}</span>
+      <span class="radio__marker" aria-hidden="true"></span>
     </label>
   `;
 }
@@ -23,7 +24,10 @@ function getSettingGroupTemplate(group: SettingGroup): string {
   const radios = group.options.map((option) => getRadioTemplate(group.name, option)).join("");
   return `
     <fieldset class="setting-group">
-      <legend class="setting-group__title">${group.title}</legend>
+      <legend class="setting-group__title">
+        <img class="setting-group__icon" src="/assets/img/icons/${group.icon}.svg" alt="" />
+        ${group.title}
+      </legend>
       <div class="setting-group__options">${radios}</div>
     </fieldset>
   `;
