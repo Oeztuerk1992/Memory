@@ -1,0 +1,25 @@
+@use "../abstract" as *;
+
+$settings-width: 1103px;
+
+.settings {
+  min-height: 100vh;
+  background-color: $color-white;
+  color: $color-dark;
+
+  &__content {
+    max-width: $settings-width;
+    margin: 0 auto;
+    padding-top: 114px;
+  }
+
+  &__headline {
+    display: inline-block;
+    padding-inline: 13px;
+    border-bottom: 4px solid $color-yellow;
+    font-family: $font-headline;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
