@@ -1,0 +1,42 @@
+@use "../abstract" as *;
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border: none;
+  background-color: $color-yellow;
+  color: $color-dark;
+  font-family: $font-headline;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+
+  &__icon {
+    width: 48px;
+    transition: transform $transition-default;
+  }
+
+  &__arrow {
+    width: 33px;
+    stroke-width: 2px;
+    transition:
+      width $transition-default,
+      stroke-width $transition-default;
+  }
+
+  &:hover &__icon {
+    transform: rotate(25.77deg) scale(1.125);
+  }
+
+  &:hover &__arrow {
+    width: 36px;
+    stroke-width: 4px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-white;
+    outline-offset: 4px;
+  }
+}
