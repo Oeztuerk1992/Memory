@@ -19,6 +19,7 @@ export function showSettings(app: HTMLElement): void {
  */
 function updateSelection(form: HTMLFormElement): void {
   SETTING_GROUPS.forEach((group) => updateSelectionItem(form, group));
+  updatePreview(form);
   const startButton = document.getElementById("start-button") as HTMLButtonElement;
   startButton.disabled = !isSelectionComplete(form);
 }
@@ -34,6 +35,18 @@ function updateSelectionItem(form: HTMLFormElement, group: SettingGroup): void {
   if (option) {
     const item = document.getElementById(`selected-${group.name}`) as HTMLElement;
     item.textContent = option.label;
+  }
+}
+
+/**
+ * Shows the preview image of the chosen theme.
+ * @param form - Form that contains all setting groups.
+ */
+function updatePreview(form: HTMLFormElement): void {
+  const theme = getCheckedValue(form, "theme");
+  if (theme) {
+    const preview = document.getElementById("theme-preview") as HTMLImageElement;
+    preview.src = `/assets/img/previews/${theme}.png`;
   }
 }
 

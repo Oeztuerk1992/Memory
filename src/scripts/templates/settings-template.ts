@@ -63,8 +63,16 @@ export function getSettingsTemplate(): string {
       <div class="settings__content">
         <h1 class="settings__headline">Settings</h1>
         <form class="settings__form" id="settings-form">
-          ${groups}
-          ${getSelectionTemplate()}
+          <div class="settings__groups">${groups}</div>
+          <div class="settings__aside">
+            <img
+              class="settings__preview"
+              id="theme-preview"
+              src="/assets/img/previews/code-vibes.png"
+              alt="Preview of the selected theme"
+            />
+            ${getSelectionTemplate()}
+          </div>
         </form>
       </div>
     </section>
