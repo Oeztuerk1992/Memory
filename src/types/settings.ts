@@ -10,3 +10,9 @@ export interface SettingGroup {
   placeholder: string;
   options: SettingOption[];
 }
+
+export interface GameSettings {
+  theme: string;
+  player: string;
+  board: number;
+}

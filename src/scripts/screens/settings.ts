@@ -1,6 +1,7 @@
-import type { SettingGroup } from "../../types/settings";
+import type { GameSettings, SettingGroup } from "../../types/settings";
 import { SETTING_GROUPS } from "../data/setting-groups";
 import { getSettingsTemplate } from "../templates/settings-template";
+import { showGame } from "./game";
 
 /**
  * Renders the settings screen and reacts to changed settings.
@@ -10,7 +11,7 @@ export function showSettings(app: HTMLElement): void {
   app.innerHTML = getSettingsTemplate();
   const FORM = document.getElementById("settings-form") as HTMLFormElement;
   FORM.addEventListener("change", () => updateSelection(FORM));
-  FORM.addEventListener("submit", (event) => event.preventDefault());
+  FORM.addEventListener("submit", (event) => startGame(event, app, FORM));
 }
 
 /**
@@ -67,4 +68,28 @@ function getCheckedValue(form: HTMLFormElement, name: string): string | null {
  */
 function isSelectionComplete(form: HTMLFormElement): boolean {
   return SETTING_GROUPS.every((group) => getCheckedValue(form, group.name) !== null);
+}
+
+/**
+ * Prevents the page reload and opens the game with the chosen settings.
+ * @param event - Submit event of the settings form.
+ * @param app - Container the game is rendered into.
+ * @param form - Form that contains all setting groups.
+ */
+function startGame(event: SubmitEvent, app: HTMLElement, form: HTMLFormElement): void {
+  event.preventDefault();
+  showGame(app, readSettings(form));
+}
+
+/**
+ * Reads the chosen theme, starting player and board size from the form.
+ * @param form - Form that contains all setting groups.
+ * @returns The settings for the new game.
+ */
+function readSettings(form: HTMLFormElement): GameSettings {
+  return {
+    theme: getCheckedValue(form, "theme") ?? "code-vibes",
+    player: getCheckedValue(form, "player") ?? "blue",
+    board: Number(getCheckedValue(form, "board") ?? 16),
+  };
 }
