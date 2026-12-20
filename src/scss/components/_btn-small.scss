@@ -1,0 +1,38 @@
+@use "../abstract" as *;
+
+.btn-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: none;
+  background-color: $color-yellow;
+  color: $color-dark;
+  font-family: $font-headline;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform $transition-default;
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    mask: url("/assets/img/icons/smart-display.svg") center / contain no-repeat;
+  }
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  &:disabled {
+    background-color: $color-gray;
+    color: $color-gray-dark;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-dark;
+    outline-offset: 3px;
+  }
+}

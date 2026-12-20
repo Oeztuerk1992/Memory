@@ -34,6 +34,26 @@ function getSettingGroupTemplate(group: SettingGroup): string {
 }
 
 /**
+ * Returns the HTML of the selection bar with the start button.
+ */
+function getSelectionTemplate(): string {
+  const divider = `<span class="selection__divider" aria-hidden="true"></span>`;
+  const items = SETTING_GROUPS.map(
+    (group) =>
+      `<span class="selection__item" id="selected-${group.name}">${group.placeholder}</span>`,
+  ).join(divider);
+  return `
+    <div class="selection" aria-live="polite">
+      ${items}
+      <button class="btn-small" type="submit" id="start-button" disabled>
+        <span class="btn-small__icon" aria-hidden="true"></span>
+        Start
+      </button>
+    </div>
+  `;
+}
+
+/**
  * Returns the HTML of the settings screen.
  */
 export function getSettingsTemplate(): string {
@@ -42,7 +62,10 @@ export function getSettingsTemplate(): string {
     <section class="settings">
       <div class="settings__content">
         <h1 class="settings__headline">Settings</h1>
-        <form class="settings__form">${groups}</form>
+        <form class="settings__form" id="settings-form">
+          ${groups}
+          ${getSelectionTemplate()}
+        </form>
       </div>
     </section>
   `;
