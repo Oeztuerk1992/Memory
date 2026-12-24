@@ -50,7 +50,7 @@ export function getGameTemplate(settings: GameSettings): string {
     <section class="game game--${settings.theme}">
       <div class="game__content">
         ${getHeaderTemplate(settings)}
-        <div class="game__board" id="game-board"></div>
+      <div class="game__board game__board--${settings.board}" id="game-board"></div>
       </div>
     </section>
   `;

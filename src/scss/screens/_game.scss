@@ -10,6 +10,15 @@ $game-width: 1217px;
   &--code-vibes {
     --game-background: #{$color-dark};
     --game-accent: #86e9d6;
+    --card-width: 120px;
+    --card-radius: 0;
+  }
+
+  &--gaming {
+    --game-background: #294f60;
+    --game-accent: #ed1b76;
+    --card-width: 105px;
+    --card-radius: 14px;
   }
 
   &__content {
@@ -26,5 +35,15 @@ $game-width: 1217px;
     justify-content: space-between;
     align-items: center;
     height: 62px;
+  }
+  &__board {
+    display: grid;
+    grid-template-columns: repeat(6, max-content);
+    justify-content: center;
+    gap: 16px;
+  }
+
+  &__board--16 {
+    grid-template-columns: repeat(4, max-content);
   }
 }
