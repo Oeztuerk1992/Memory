@@ -1,0 +1,24 @@
+@use "../abstract" as *;
+
+.current-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-headline;
+  font-size: 26px;
+  line-height: 1;
+
+  &__icon {
+    width: 29px;
+    height: 24px;
+    @include icon-mask("label");
+  }
+
+  &__icon--blue {
+    color: $color-blue;
+  }
+
+  &__icon--orange {
+    color: $color-orange;
+  }
+}

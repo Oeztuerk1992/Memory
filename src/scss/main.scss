@@ -1,10 +1,14 @@
 @use "base/fonts";
 @use "base/reset";
 @use "base/base";
+@use "components/btn-exit";
 @use "components/btn-primary";
 @use "components/btn-small";
+@use "components/current-player";
 @use "components/radio";
+@use "components/score";
 @use "components/selection";
 @use "components/setting-group";
+@use "screens/game";
 @use "screens/home";
 @use "screens/settings";

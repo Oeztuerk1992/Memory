@@ -1,0 +1,30 @@
+@use "../abstract" as *;
+
+$game-width: 1217px;
+
+.game {
+  min-height: 100vh;
+  background-color: var(--game-background);
+  color: $color-white;
+
+  &--code-vibes {
+    --game-background: #{$color-dark};
+    --game-accent: #86e9d6;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 54px;
+    max-width: $game-width;
+    margin: 0 auto;
+    padding-top: 41px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 62px;
+  }
+}

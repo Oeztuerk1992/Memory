@@ -1,4 +1,45 @@
-import type { GameSettings } from "../../types/settings";
+import type { GameSettings, SettingOption } from "../../types/settings";
+import { PLAYER_OPTIONS } from "../data/setting-groups";
+
+/**
+ * Returns the HTML of one player's score.
+ * @param player - Value and label of the player.
+ */
+function getScoreTemplate(player: SettingOption): string {
+  return `
+    <span class="score__player score__player--${player.value}">
+      <span class="score__icon" aria-hidden="true"></span>
+      ${player.label}
+      <span id="score-${player.value}">0</span>
+    </span>
+  `;
+}
+
+/**
+ * Returns the HTML of the game header with scores, current player and exit button.
+ * @param settings - Theme, starting player and board size of the game.
+ */
+function getHeaderTemplate(settings: GameSettings): string {
+  const scores = PLAYER_OPTIONS.map((player) => getScoreTemplate(player)).join("");
+  return `
+    <header class="game__header">
+      <div class="score">${scores}</div>
+      <p class="current-player">
+        Current player:
+        <span
+          class="current-player__icon current-player__icon--${settings.player}"
+          id="current-player"
+          role="img"
+          aria-label="${settings.player}"
+        ></span>
+      </p>
+      <button class="btn-exit" type="button" id="exit-button">
+        <span class="btn-exit__icon" aria-hidden="true"></span>
+        Exit game
+      </button>
+    </header>
+  `;
+}
 
 /**
  * Returns the HTML of the game screen.
@@ -6,8 +47,11 @@ import type { GameSettings } from "../../types/settings";
  */
 export function getGameTemplate(settings: GameSettings): string {
   return `
-    <section class="game">
-      <h1>Theme: ${settings.theme}, Player: ${settings.player}, Board: ${settings.board}</h1>
+    <section class="game game--${settings.theme}">
+      <div class="game__content">
+        ${getHeaderTemplate(settings)}
+        <div class="game__board" id="game-board"></div>
+      </div>
     </section>
   `;
 }

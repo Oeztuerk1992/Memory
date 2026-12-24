@@ -1,4 +1,9 @@
-import type { SettingGroup } from "../../types/settings";
+import type { SettingGroup, SettingOption } from "../../types/settings";
+
+export const PLAYER_OPTIONS: SettingOption[] = [
+  { value: "blue", label: "Blue" },
+  { value: "orange", label: "Orange" },
+];
 
 export const SETTING_GROUPS: SettingGroup[] = [
   {
@@ -16,10 +21,7 @@ export const SETTING_GROUPS: SettingGroup[] = [
     title: "Choose player",
     icon: "chess-pawn",
     placeholder: "Player",
-    options: [
-      { value: "blue", label: "Blue" },
-      { value: "orange", label: "Orange" },
-    ],
+    options: PLAYER_OPTIONS,
   },
   {
     name: "board",

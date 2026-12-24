@@ -1,0 +1,4 @@
+@mixin icon-mask($name) {
+  background-color: currentColor;
+  mask: url("/assets/img/icons/#{$name}.svg") center / contain no-repeat;
+}

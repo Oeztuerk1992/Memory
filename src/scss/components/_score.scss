@@ -1,0 +1,32 @@
+@use "../abstract" as *;
+
+.score {
+  display: flex;
+  gap: 20px;
+  padding: 17px 20px;
+  background-color: color-mix(in srgb, var(--game-accent) 20%, transparent);
+  font-family: $font-headline;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+
+  &__player {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__player--blue {
+    color: $color-blue;
+  }
+
+  &__player--orange {
+    color: $color-orange;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 20px;
+    @include icon-mask("label");
+  }
+}
