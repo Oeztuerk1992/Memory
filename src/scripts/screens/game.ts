@@ -1,6 +1,6 @@
 import type { GameSettings } from "../../types/settings";
-import { flipCard } from "../game/card";
 import { createDeck } from "../game/deck";
+import { playCard } from "../game/turn";
 import { getCardTemplate } from "../templates/card-template";
 import { getGameTemplate } from "../templates/game-template";
 
@@ -26,13 +26,13 @@ function renderBoard(settings: GameSettings): void {
 }
 
 /**
- * Flips the clicked card and ignores clicks between the cards.
+ * Plays the clicked card and ignores clicks between the cards.
  * @param event - Click event of the board.
  */
 function handleBoardClick(event: MouseEvent): void {
   const target = event.target as HTMLElement;
   const card = target.closest<HTMLButtonElement>(".card");
   if (card) {
-    flipCard(card);
+    playCard(card);
   }
 }
