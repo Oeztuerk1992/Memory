@@ -1,4 +1,5 @@
 import { flipCard, hideCard } from "./card";
+import { addPoint, switchPlayer } from "./players";
 
 const FLIP_BACK_DELAY = 1000;
 
@@ -28,11 +29,12 @@ function canBeFlipped(card: HTMLButtonElement): boolean {
 }
 
 /**
- * Keeps a pair open and covers two different cards after a short delay.
+ * Rewards a pair with a point and covers two different cards after a short delay.
  */
 function compareOpenCards(): void {
   const [first, second] = openCards;
   if (first.dataset.motif === second.dataset.motif) {
+    addPoint();
     openCards = [];
   } else {
     setTimeout(hideOpenCards, FLIP_BACK_DELAY);
@@ -40,9 +42,10 @@ function compareOpenCards(): void {
 }
 
 /**
- * Covers both open cards so that the next turn can start.
+ * Covers both open cards and passes the turn to the other player.
  */
 function hideOpenCards(): void {
   openCards.forEach((card) => hideCard(card));
   openCards = [];
+  switchPlayer();
 }

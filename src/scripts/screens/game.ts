@@ -1,5 +1,6 @@
 import type { GameSettings } from "../../types/settings";
 import { createDeck } from "../game/deck";
+import { resetPlayers } from "../game/players";
 import { playCard } from "../game/turn";
 import { getCardTemplate } from "../templates/card-template";
 import { getGameTemplate } from "../templates/game-template";
@@ -11,6 +12,7 @@ import { getGameTemplate } from "../templates/game-template";
  */
 export function showGame(app: HTMLElement, settings: GameSettings): void {
   app.innerHTML = getGameTemplate(settings);
+  resetPlayers(settings.player);
   renderBoard(settings);
 }
 
