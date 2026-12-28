@@ -28,3 +28,10 @@ export function switchPlayer(): void {
   icon.className = `current-player__icon current-player__icon--${currentPlayer}`;
   icon.ariaLabel = currentPlayer;
 }
+
+/**
+ * Returns the current scores of both players.
+ */
+export function getScores(): Record<string, number> {
+  return scores;
+}

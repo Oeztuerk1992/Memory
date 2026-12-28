@@ -1,0 +1,27 @@
+@use "../abstract" as *;
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: $font-headline;
+  line-height: 1;
+
+  &__title {
+    margin-bottom: 90px;
+    color: var(--game-title);
+    font-size: clamp(56px, 13vw, 188px);
+    font-weight: 700;
+    text-shadow:
+      -2px -2px 0 $color-white,
+      -7px 0 8px color-mix(in srgb, var(--game-title) 50%, transparent);
+  }
+
+  &__subtitle {
+    margin-bottom: 24px;
+    font-size: 26px;
+    font-weight: 400;
+  }
+}

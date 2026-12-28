@@ -10,6 +10,7 @@ $game-width: 1217px;
   &--code-vibes {
     --game-background: #{$color-dark};
     --game-accent: #86e9d6;
+    --game-title: #4dd5bc;
     --card-width: 120px;
     --card-radius: 0;
   }
@@ -17,6 +18,7 @@ $game-width: 1217px;
   &--gaming {
     --game-background: #294f60;
     --game-accent: #ed1b76;
+    --game-title: #ed1b76;
     --card-width: 105px;
     --card-radius: 14px;
   }

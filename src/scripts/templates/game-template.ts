@@ -2,25 +2,11 @@ import type { GameSettings, SettingOption } from "../../types/settings";
 import { PLAYER_OPTIONS } from "../data/setting-groups";
 
 /**
- * Returns the HTML of one player's score.
- * @param player - Value and label of the player.
- */
-function getScoreTemplate(player: SettingOption): string {
-  return `
-    <span class="score__player score__player--${player.value}">
-      <span class="score__icon" aria-hidden="true"></span>
-      ${player.label}
-      <span id="score-${player.value}">0</span>
-    </span>
-  `;
-}
-
-/**
  * Returns the HTML of the game header with scores, current player and exit button.
  * @param settings - Theme, starting player and board size of the game.
  */
 function getHeaderTemplate(settings: GameSettings): string {
-  const scores = PLAYER_OPTIONS.map((player) => getScoreTemplate(player)).join("");
+  const scores = PLAYER_OPTIONS.map((player) => getScoreTemplate(player, 0)).join("");
   return `
     <header class="game__header">
       <div class="score">${scores}</div>
@@ -53,5 +39,20 @@ export function getGameTemplate(settings: GameSettings): string {
       <div class="game__board game__board--${settings.board}" id="game-board"></div>
       </div>
     </section>
+  `;
+}
+
+/**
+ * Returns the HTML of one player's score.
+ * @param player - Value and label of the player.
+ * @param points - Points the player has.
+ */
+export function getScoreTemplate(player: SettingOption, points: number): string {
+  return `
+    <span class="score__player score__player--${player.value}">
+      <span class="score__icon" aria-hidden="true"></span>
+      ${player.label}
+      <span id="score-${player.value}">${points}</span>
+    </span>
   `;
 }
