@@ -35,3 +35,14 @@ export function switchPlayer(): void {
 export function getScores(): Record<string, number> {
   return scores;
 }
+
+/**
+ * Compares both scores.
+ * @returns The player with more points, or null if it is a draw.
+ */
+export function getWinner(): string | null {
+  if (scores.blue === scores.orange) {
+    return null;
+  }
+  return scores.blue > scores.orange ? "blue" : "orange";
+}

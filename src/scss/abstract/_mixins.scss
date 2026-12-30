@@ -2,3 +2,9 @@
   background-color: currentColor;
   mask: url("/assets/img/icons/#{$name}.svg") center / contain no-repeat;
 }
+
+@mixin title-glow {
+  text-shadow:
+    -2px -2px 0 #ffffff,
+    -7px 0 8px color-mix(in srgb, var(--game-title) 50%, transparent);
+}

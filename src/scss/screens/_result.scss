@@ -1,0 +1,82 @@
+@use "../abstract" as *;
+
+.result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  min-height: 100vh;
+  font-family: $font-headline;
+  line-height: 1;
+  text-align: center;
+  animation: slide-in 0.5s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  &--blue {
+    --result-color: #{$color-blue};
+  }
+
+  &--orange {
+    --result-color: #{$color-orange};
+  }
+
+  &--draw {
+    --result-color: var(--game-title);
+  }
+
+  &__intro {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 40px;
+    font-weight: 400;
+  }
+
+  &__name {
+    display: block;
+    color: var(--result-color);
+    font-size: clamp(36px, 10vw, 60px);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__image {
+    width: 200px;
+    height: 250px;
+    color: var(--result-color);
+    @include icon-mask("chess-pawn");
+    mask-size: 300px;
+  }
+
+  &--draw &__name {
+    font-size: clamp(72px, 20vw, 124px);
+    @include title-glow;
+  }
+
+  &--draw &__image {
+    width: 353px;
+    height: 283px;
+    @include icon-mask("scale");
+  }
+}
+
+.game--code-vibes .result--winner {
+  padding-top: 180px;
+  background: url("/assets/img/confetti.png") center top no-repeat;
+}
+
+.game--gaming .result--winner .result__image {
+  width: 288px;
+  height: 344px;
+  background: url("/assets/img/trophy.png") center / contain no-repeat;
+  mask: none;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
