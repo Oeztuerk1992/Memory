@@ -5,7 +5,7 @@
   gap: 20px;
   padding: 17px 20px;
   background-color: color-mix(in srgb, var(--game-accent) 20%, transparent);
-  font-family: $font-headline;
+  font-family: var(--game-font);
   font-size: 24px;
   font-weight: 700;
   line-height: 1;
@@ -17,16 +17,35 @@
   }
 
   &__player--blue {
-    color: $color-blue;
+    color: var(--player-blue);
   }
 
   &__player--orange {
-    color: $color-orange;
+    color: var(--player-orange);
   }
 
   &__icon {
     width: 24px;
     height: 20px;
     @include icon-mask("label");
+  }
+}
+
+.game--gaming .score {
+  flex-direction: row-reverse;
+  gap: 40px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background-color: $color-white;
+  font-size: 30px;
+
+  &__name {
+    @include visually-hidden;
+  }
+
+  &__icon {
+    width: 32px;
+    height: 32px;
+    @include icon-mask("chess-pawn");
   }
 }

@@ -53,7 +53,7 @@ export function getScoreTemplate(player: SettingOption, points: number): string 
   return `
     <span class="score__player score__player--${player.value}">
       <span class="score__icon" aria-hidden="true"></span>
-      ${player.label}
+      <span class="score__name">${player.label}</span>
       <span id="score-${player.value}">${points}</span>
     </span>
   `;

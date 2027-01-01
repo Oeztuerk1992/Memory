@@ -11,6 +11,9 @@ $game-width: 1217px;
     --game-background: #{$color-dark};
     --game-accent: #86e9d6;
     --game-title: #4dd5bc;
+    --game-font: #{$font-headline};
+    --player-blue: #{$color-blue};
+    --player-orange: #{$color-orange};
     --dialog-button: #66cfbc;
     --card-width: 120px;
     --card-radius: 0;
@@ -20,6 +23,9 @@ $game-width: 1217px;
     --game-background: #294f60;
     --game-accent: #ed1b76;
     --game-title: #ed1b76;
+    --game-font: #{$font-gaming};
+    --player-blue: #097fc5;
+    --player-orange: #ea6900;
     --dialog-button: #ed1b76;
     --card-width: 105px;
     --card-radius: 14px;
@@ -40,6 +46,7 @@ $game-width: 1217px;
     align-items: center;
     height: 62px;
   }
+
   &__board {
     display: grid;
     grid-template-columns: repeat(6, max-content);
@@ -50,4 +57,11 @@ $game-width: 1217px;
   &__board--16 {
     grid-template-columns: repeat(4, max-content);
   }
+}
+
+.game--gaming .game__header {
+  height: 102px;
+  padding: 24px;
+  border-radius: 10px;
+  background-color: rgb(253 150 201 / 20%);
 }
