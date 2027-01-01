@@ -1,11 +1,13 @@
 @use "base/fonts";
 @use "base/reset";
 @use "base/base";
+@use "components/btn-dialog";
 @use "components/btn-exit";
 @use "components/btn-primary";
 @use "components/btn-small";
 @use "components/card";
 @use "components/current-player";
+@use "components/exit-dialog";
 @use "components/radio";
 @use "components/score";
 @use "components/selection";

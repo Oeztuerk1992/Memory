@@ -5,6 +5,16 @@ const FLIP_BACK_DELAY = 1000;
 
 let openCards: HTMLButtonElement[] = [];
 
+let flipBackTimer = 0;
+
+/**
+ * Forgets the open cards and stops them from being covered later.
+ */
+export function resetTurn(): void {
+  clearTimeout(flipBackTimer);
+  openCards = [];
+}
+
 /**
  * Flips a card if the rules allow it and compares it once two cards are open.
  * @param card - Card that was clicked.
@@ -37,7 +47,7 @@ function compareOpenCards(): void {
     addPoint();
     openCards = [];
   } else {
-    setTimeout(hideOpenCards, FLIP_BACK_DELAY);
+    flipBackTimer = setTimeout(hideOpenCards, FLIP_BACK_DELAY);
   }
 }
 

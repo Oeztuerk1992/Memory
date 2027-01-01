@@ -4,6 +4,7 @@ import { resetPlayers } from "../game/players";
 import { playCard } from "../game/turn";
 import { getCardTemplate } from "../templates/card-template";
 import { getGameTemplate } from "../templates/game-template";
+import { connectExitDialog } from "./exit-dialog";
 import { showGameOver } from "./game-over";
 
 const GAME_OVER_DELAY = 1000;
@@ -16,6 +17,7 @@ const GAME_OVER_DELAY = 1000;
 export function showGame(app: HTMLElement, settings: GameSettings): void {
   app.innerHTML = getGameTemplate(settings);
   resetPlayers(settings.player);
+  connectExitDialog(app);
   const board = renderBoard(settings);
   board.addEventListener("click", (event) => handleBoardClick(event, app, settings.theme));
 }
@@ -46,8 +48,19 @@ function handleBoardClick(event: MouseEvent, app: HTMLElement, theme: string): v
   }
   playCard(card);
   if (isBoardSolved()) {
-    setTimeout(() => showGameOver(app, theme), GAME_OVER_DELAY);
+    endGame(app, theme);
   }
+}
+
+/**
+ * Blocks the exit button and shows the game over screen after a short delay.
+ * @param app - Container the game over screen is rendered into.
+ * @param theme - Theme of the finished game.
+ */
+function endGame(app: HTMLElement, theme: string): void {
+  const exitButton = document.getElementById("exit-button") as HTMLButtonElement;
+  exitButton.disabled = true;
+  setTimeout(() => showGameOver(app, theme), GAME_OVER_DELAY);
 }
 
 /**

@@ -1,0 +1,39 @@
+@use "../abstract" as *;
+
+.btn-dialog {
+  padding: 14px 22px;
+  border: 2px solid var(--game-title);
+  background-color: color-mix(in srgb, var(--game-accent) 14%, transparent);
+  color: var(--game-title);
+  font-family: $font-headline;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25px;
+  transition: background-color $transition-default;
+
+  &--filled {
+    border-color: var(--dialog-button);
+    background-color: var(--dialog-button);
+    color: $color-white;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--game-accent) 30%, transparent);
+  }
+
+  &--filled:hover {
+    background-color: color-mix(in srgb, var(--dialog-button) 85%, black);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-dark;
+    outline-offset: 3px;
+  }
+}
+
+.game--gaming .btn-dialog {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 20px;
+}

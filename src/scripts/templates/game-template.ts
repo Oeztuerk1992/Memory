@@ -1,5 +1,6 @@
 import type { GameSettings, SettingOption } from "../../types/settings";
 import { PLAYER_OPTIONS } from "../data/setting-groups";
+import { getExitDialogTemplate } from "./exit-dialog-template";
 
 /**
  * Returns the HTML of the game header with scores, current player and exit button.
@@ -36,8 +37,9 @@ export function getGameTemplate(settings: GameSettings): string {
     <section class="game game--${settings.theme}">
       <div class="game__content">
         ${getHeaderTemplate(settings)}
-      <div class="game__board game__board--${settings.board}" id="game-board"></div>
+        <div class="game__board game__board--${settings.board}" id="game-board"></div>
       </div>
+      ${getExitDialogTemplate(settings.theme)}
     </section>
   `;
 }
